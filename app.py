@@ -129,6 +129,11 @@ async def _export_invite_link(entity) -> str:
     return r.link
 
 # ======== Endpoints ========
+@app.get("/")
+async def index():
+    return {"message": "Heyyo"}
+
+
 @app.post("/create-group", response_model=CreateGroupRes)
 async def create_group(payload: CreateGroupReq, _=Depends(require_key)):
     await ensure_connected()
